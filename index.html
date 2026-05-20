@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1633" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Smartplaceacademy" />
+  <title>Smartplaceacademy</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="edge-frame" aria-hidden="true">
+    <div class="edge-strip edge-top"><span>SMARTPLACEACADEMY • SMARTPLACEACADEMY • SMARTPLACEACADEMY • SMARTPLACEACADEMY • </span></div>
+    <div class="edge-strip edge-right"><span>SMARTPLACEACADEMY • SMARTPLACEACADEMY • SMARTPLACEACADEMY • SMARTPLACEACADEMY • </span></div>
+    <div class="edge-strip edge-bottom"><span>SMARTPLACEACADEMY • SMARTPLACEACADEMY • SMARTPLACEACADEMY • SMARTPLACEACADEMY • </span></div>
+    <div class="edge-strip edge-left"><span>SMARTPLACEACADEMY • SMARTPLACEACADEMY • SMARTPLACEACADEMY • SMARTPLACEACADEMY • </span></div>
+  </div>
+  <section id="authGate" class="auth-gate hidden">
+    <div class="auth-card">
+      <h2 id="authTitle">Criar acesso</h2>
+      <p id="authSubtitle">Defina seu nome de usuario e uma senha de 4 digitos.</p>
+      <form id="authForm">
+        <label>Nome de usuario<input name="username" id="authUsername" required /></label>
+        <label>Senha (4 digitos)<input name="pin" id="authPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required /></label>
+        <button type="submit" class="btn success" id="authSubmit">Entrar</button>
+      </form>
+    </div>
+  </section>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="https://media.discordapp.net/attachments/1244108122147131544/1506371410723864586/image.png?ex=6a0eadf3&is=6a0d5c73&hm=634973d3462e364cc62e4cb6c83620deee06bdc07c51b232b1132369d8cd6303&=&format=webp&quality=lossless&width=761&height=761" alt="Logo Smartplaceacademy" class="logo" />
+        <div>
+          <h1>Smartplaceacademy</h1>
+          <p class="subtitle">Controle de Treinos</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="view-home" class="view"></section>
+      <section id="view-days" class="view"></section>
+      <section id="view-workout" class="view"></section>
+      <section id="view-history" class="view"></section>
+      <section id="view-settings" class="view"></section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav">
+    <button data-view="home" class="nav-btn active">Início</button>
+    <button data-view="days" class="nav-btn">Meus Treinos</button>
+    <button data-view="workout" class="nav-btn">Treino</button>
+    <button data-view="history" class="nav-btn">Histórico</button>
+    <button data-view="settings" class="nav-btn">Config</button>
+  </nav>
+
+  <div id="exerciseModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="exerciseModalTitle">
+    <div class="modal-content">
+      <h3 id="exerciseModalTitle">Novo Exercício</h3>
+      <form id="exerciseForm">
+        <label>Nome do exercício<input name="name" required /></label>
+        <label>Grupo muscular<input name="muscle" /></label>
+        <div class="set-grid">
+          <label>Séries<input type="number" name="plannedSets" min="1" value="3" required /></label>
+          <label>Repetições<input type="number" name="plannedReps" min="1" value="10" required /></label>
+        </div>
+        <div class="set-grid">
+          <label>Peso planejado (kg)<input type="number" name="plannedKg" min="0" step="0.5" value="0" /></label>
+          <label>Descanso (s)<input type="number" name="restSec" min="5" value="60" /></label>
+        </div>
+        <label>Observações<input name="notes" /></label>
+        <div class="set-actions">
+          <button type="submit" class="btn success">Salvar</button>
+          <button type="button" class="btn warning" id="saveAndAddAnotherBtn">Salvar + outro</button>
+        </div>
+        <button type="button" class="secondary-btn" id="closeExerciseModal">Fechar</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "Smartplaceacademy",
+  "short_name": "Smartplace",
+  "description": "Controle semanal de treinos com evolução, timer e salvamento local.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050b1a",
+  "theme_color": "#0a1633",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://media.discordapp.net/attachments/1244108122147131544/1506371410723864586/image.png?ex=6a0eadf3&is=6a0d5c73&hm=634973d3462e364cc62e4cb6c83620deee06bdc07c51b232b1132369d8cd6303&=&format=webp&quality=lossless&width=761&height=761",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}
